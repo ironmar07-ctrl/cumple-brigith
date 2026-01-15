@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Brigith 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(180deg, #1f1c2c, #3a1c71);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #2b1020;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.95);
+      max-width: 380px;
+      width: 100%;
+      border-radius: 24px;
+      padding: 28px 22px 34px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    }
+
+    h1 {
+      font-size: 1.8em;
+      margin-bottom: 6px;
+      color: #3a0a2d;
+    }
+
+    h2 {
+      font-size: 1em;
+      font-weight: normal;
+      margin-bottom: 22px;
+      color: #5a2a45;
+    }
+
+    .photo {
+      margin-bottom: 18px;
+      cursor: pointer;
+    }
+
+    .photo img {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #c48bb3;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+    }
+
+    .caption {
+      margin-top: 14px;
+      font-size: 0.95em;
+      color: #4a1432;
+      min-height: 48px;
+    }
+
+    .hint {
+      font-size: 0.8em;
+      color: #777;
+      margin-top: 6px;
+    }
+
+    .final-message {
+      display: none;
+      margin-top: 28px;
+      font-size: 1.15em;
+      line-height: 1.7;
+      color: #2b0b1d;
+    }
+
+    .final-message strong {
+      font-size: 1.3em;
+      color: #3a0a2d;
+    }
+
+    button {
+      margin-top: 22px;
+      padding: 12px 30px;
+      font-size: 0.95em;
+      border: none;
+      border-radius: 25px;
+      background-color: #3a0a2d;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #24061a;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <h1>Feliz Cumpleaños 💖</h1>
+    <h2>Para Brigith</h2>
+
+    <div class="photo" onclick="nextSlide()">
+      <img id="photo" src="foto1.jpg">
+      <div class="caption" id="caption">
+        💖 Nunca dejes de soñar, tu luz inspira a todos
+      </div>
+      <div class="hint" id="hint">Toca la foto para continuar</div>
+    </div>
+
+    <div class="final-message" id="finalMessage">
+      <strong>Brigith,</strong><br><br>
+      Amarte es una de las cosas más bonitas que me ha pasado en la vida.
+      Desde que estás conmigo, todo tiene más sentido: mis días,
+      mis pensamientos y hasta los momentos más simples.
+      <br><br>
+      Tu sonrisa tiene la capacidad de calmarme y hacerme sentir en casa.
+      Gracias por ser como eres, por tu cariño y por estar conmigo.
+      <br><br>
+      Te amo con todo mi corazón y deseo que este nuevo año de tu vida
+      esté lleno de felicidad, amor y sueños cumplidos.
+      <br><br>
+      — Ismael 💖
+    </div>
+
+    <button onclick="document.getElementById('music').play()">
+      🎵 Reproducir música
+    </button>
+
+    <audio id="music" src="mrs.magic.music.mp3"></audio>
+
+  </div>
+
+  <script>
+    const slides = [
+      { img: "foto1.jpg", text: "💖 Nunca dejes de soñar, tu luz inspira a todos" },
+      { img: "foto2.jpg", text: "✨ Cree siempre en ti, eres capaz de cosas increíbles" },
+      { img: "foto3.jpg", text: "🌸 Que la vida te regale paz y sonrisas" },
+      { img: "foto4.jpg", text: "💫 Sigue luchando por lo que amas, vales muchísimo" },
+      { img: "foto5.jpg", text: "🎂 Feliz cumpleaños, nunca olvides lo especial que eres" }
+    ];
+
+    let current = 0;
+
+    function nextSlide() {
+      current++;
+
+      if (current < slides.length) {
+        document.getElementById("photo").src = slides[current].img;
+        document.getElementById("caption").textContent = slides[current].text;
+      } else {
+        document.querySelector(".photo").style.display = "none";
+        document.getElementById("finalMessage").style.display = "block";
+      }
+    }
+  </script>
+
+</body>
+</html>
